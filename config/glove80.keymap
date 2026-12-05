@@ -1,7 +1,14 @@
 /*
- * Copyright (c) 2020 The ZMK Contributors
+ * Cross-Platform Glove80 ZMK Keymap
+ * ---------------------------------
+ * Base Layouts : Graphite (standard US shift-pairs) + QWERTY fallback
+ * OS Support   : Seamless Dual-OS (macOS + Windows) inspired by TailorKey
+ * Coding Layer : Python / SQL / Rust Symbol layer inspired by Glorious Engrammer
+ * Norwegian    : Dedicated SPECIAL layer (æ, ø, å) via EurKEY Right-Alt (RA)
+ * Editor       : Tuned for Helix (pure Space/Esc, Inverted-T Nav, LALT HRMs vs RALT EurKEY)
  *
- * SPDX-License-Identifier: MIT
+ * Host OS requirement: Set macOS and Windows keyboard layout to EurKEY (US ANSI base).
+ * Terminal requirement (macOS Ghostty): macos-option-as-alt = left
  */
 
 #include <behaviors.dtsi>
@@ -11,26 +18,156 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/rgb.h>
 
-#define HYPER LC(LS(LG(LALT)))
+/* ============================================================================
+ * Layer Indices (13 layers total; ZMK max = 32)
+ * ========================================================================== */
+#define L_GRAPHITE_MAC   0
+#define L_GRAPHITE_WIN   1
+#define L_GRAPHITE_NOHRM 2
+#define L_QWERTY_MAC     3
+#define L_QWERTY_WIN     4
+#define L_QWERTY_NOHRM   5
+#define L_SYMBOL         6
+#define L_SPECIAL        7
+#define L_NUMBER         8
+#define L_NAV_MAC        9
+#define L_NAV_WIN        10
+#define L_FUNCTION       11
+#define L_MAGIC          12
 
-// layers
-#define DEFAULT 0
-#define LOWER 1
-#define MAGIC 2
-#define FACTORY_TEST 3
+/* ============================================================================
+ * Physical Key Groups (Glove80 80-key matrix: 0..79)
+ * Used for Bilateral Home-Row Mods (prevents same-hand roll misfires)
+ * ========================================================================== */
+#define KEYS_L \
+     0  1  2  3  4 \
+    10 11 12 13 14 15 \
+    22 23 24 25 26 27 \
+    34 35 36 37 38 39 \
+    46 47 48 49 50 51 \
+    64 65 66 67 68
+
+#define KEYS_R \
+     5  6  7  8  9 \
+    16 17 18 19 20 21 \
+    28 29 30 31 32 33 \
+    40 41 42 43 44 45 \
+    58 59 60 61 62 63 \
+    75 76 77 78 79
+
+#define THUMBS \
+    52 53 54 55 56 57 \
+    69 70 71 72 73 74
+
+/* ============================================================================
+ * Timing Constants (tune to taste; balanced for fast rolls + reliable holds)
+ * ========================================================================== */
+#define HRM_TAPPING_TERM   240
+#define HRM_QUICK_TAP      175
+#define HRM_PRIOR_IDLE     135
+#define THUMB_TAPPING_TERM 200
+#define THUMB_QUICK_TAP    175
+
+/* ============================================================================
+ * EurKEY Norwegian Keycodes (identical on macOS and Windows via Right Alt!)
+ *   æ/Æ = RA(Q), å/Å = RA(W), ø/Ø = RA(L)
+ * ========================================================================== */
+#define NO_AE   RA(Q)
+#define NO_AA   RA(W)
+#define NO_OE   RA(L)
+#define EU_EURO RA(N5)
+#define EU_DEG  RA(N0)
+#define EU_SECT RA(S)
+#define EU_LGU  RA(LBKT)
+#define EU_RGU  RA(RBKT)
+#define EU_NDAS RA(MINUS)
+#define EU_MDAS RA(LS(MINUS))
+#define EU_PM   RA(EQUAL)
+#define EU_SUP2 RA(N2)
+#define EU_SUP3 RA(N3)
 
 / {
     behaviors {
-        // For the "layer" key, it'd nice to be able to use it as either a shift or a toggle.
-        // Configure it as a tap dance, so the first tap (or hold) is a &mo and the second tap is a &to
-        layer_td: tap_dance_0 {
-            compatible = "zmk,behavior-tap-dance";
-            label = "LAYER_TAP_DANCE";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&mo LOWER>, <&to LOWER>;
+        /* --------------------------------------------------------------------
+         * Bilateral Home-Row Mods (Left hand triggers only with Right/Thumbs)
+         * ------------------------------------------------------------------ */
+        hml: home_row_mod_left {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HOME_ROW_MOD_LEFT";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <HRM_TAPPING_TERM>;
+            quick-tap-ms = <HRM_QUICK_TAP>;
+            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_R THUMBS>;
+            hold-trigger-on-release;
         };
 
+        /* Bilateral Home-Row Mods (Right hand triggers only with Left/Thumbs) */
+        hmr: home_row_mod_right {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HOME_ROW_MOD_RIGHT";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <HRM_TAPPING_TERM>;
+            quick-tap-ms = <HRM_QUICK_TAP>;
+            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+            hold-trigger-on-release;
+        };
+
+        /* Faster Shift HRM on index fingers (shorter tapping term, responsive) */
+        hml_s: home_row_shift_left {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HOME_ROW_SHIFT_LEFT";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <190>;
+            quick-tap-ms = <150>;
+            require-prior-idle-ms = <100>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_R THUMBS>;
+            hold-trigger-on-release;
+        };
+
+        hmr_s: home_row_shift_right {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HOME_ROW_SHIFT_RIGHT";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <190>;
+            quick-tap-ms = <150>;
+            require-prior-idle-ms = <100>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+            hold-trigger-on-release;
+        };
+
+        /* Thumb Layer-Tap (balanced, quick-tap allows holding Backspace/Enter) */
+        lt_thumb: layer_tap_thumb {
+            compatible = "zmk,behavior-hold-tap";
+            label = "LAYER_TAP_THUMB";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <THUMB_TAPPING_TERM>;
+            quick-tap-ms = <THUMB_QUICK_TAP>;
+            bindings = <&mo>, <&kp>;
+        };
+
+        /* Thumb Layer-Tap with Sticky Shift tap (Hold = Function, Tap = One-Shot Shift) */
+        lt_sk: layer_tap_sticky {
+            compatible = "zmk,behavior-hold-tap";
+            label = "LAYER_TAP_STICKY";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <THUMB_TAPPING_TERM>;
+            quick-tap-ms = <THUMB_QUICK_TAP>;
+            bindings = <&mo>, <&sk>;
+        };
+
+        /* Magic key: Tap = RGB status, Hold = Magic Layer */
         magic: magic_hold_tap {
             compatible = "zmk,behavior-hold-tap";
             label = "MAGIC_HOLD_TAP";
@@ -43,102 +180,282 @@
 
     macros {
         rgb_ug_status_macro: rgb_ug_status_macro_0 {
+            compatible = "zmk,behavior-macro";
             label = "RGB_UG_STATUS";
-            compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings
-                = <&rgb_ug RGB_STATUS>;
+            bindings = <&rgb_ug RGB_STATUS>;
         };
 
-        bt_0: bt_profile_macro_0 {
-            label = "BT_0";
+        /* --------------------------------------------------------------------
+         * TailorKey-Style One-Tap Bluetooth/USB + OS Switch Macros
+         * ------------------------------------------------------------------ */
+        /* BT Profile 0 -> macOS + Graphite Mac + Blue indicator */
+        bt_mac: bt_profile_mac {
             compatible = "zmk,behavior-macro";
+            label = "BT_MAC";
             #binding-cells = <0>;
             bindings
-                = <&out OUT_BLE>,
-                  <&bt BT_SEL 0>;
+                = <&out OUT_BLE>
+                , <&bt BT_SEL 0>
+                , <&to L_GRAPHITE_MAC>
+                , <&rgb_ug RGB_COLOR_HSB(215,90,30)>;
         };
 
-        bt_1: bt_profile_macro_1 {
-            label = "BT_1";
+        /* BT Profile 1 -> Windows + Graphite Win + Green/Cyan indicator */
+        bt_win: bt_profile_win {
             compatible = "zmk,behavior-macro";
+            label = "BT_WIN";
             #binding-cells = <0>;
             bindings
-                = <&out OUT_BLE>,
-                  <&bt BT_SEL 1>;
+                = <&out OUT_BLE>
+                , <&bt BT_SEL 1>
+                , <&to L_GRAPHITE_WIN>
+                , <&rgb_ug RGB_COLOR_HSB(145,90,30)>;
         };
 
-        bt_2: bt_profile_macro_2 {
-            label = "BT_2";
+        /* BT Profile 2 -> Spare Mac/iPad + Graphite Mac */
+        bt_2_mac: bt_profile_2_mac {
             compatible = "zmk,behavior-macro";
+            label = "BT_2_MAC";
             #binding-cells = <0>;
             bindings
-                = <&out OUT_BLE>,
-                  <&bt BT_SEL 2>;
+                = <&out OUT_BLE>
+                , <&bt BT_SEL 2>
+                , <&to L_GRAPHITE_MAC>;
         };
 
-        bt_3: bt_profile_macro_3 {
-            label = "BT_3";
+        /* BT Profile 3 -> Spare Windows/Linux + Graphite Win */
+        bt_3_win: bt_profile_3_win {
             compatible = "zmk,behavior-macro";
+            label = "BT_3_WIN";
             #binding-cells = <0>;
             bindings
-                = <&out OUT_BLE>,
-                  <&bt BT_SEL 3>;
+                = <&out OUT_BLE>
+                , <&bt BT_SEL 3>
+                , <&to L_GRAPHITE_WIN>;
+        };
+
+        /* USB -> Mac mode */
+        usb_mac: usb_mode_mac {
+            compatible = "zmk,behavior-macro";
+            label = "USB_MAC";
+            #binding-cells = <0>;
+            bindings
+                = <&out OUT_USB>
+                , <&to L_GRAPHITE_MAC>
+                , <&rgb_ug RGB_COLOR_HSB(215,90,30)>;
+        };
+
+        /* USB -> Windows mode */
+        usb_win: usb_mode_win {
+            compatible = "zmk,behavior-macro";
+            label = "USB_WIN";
+            #binding-cells = <0>;
+            bindings
+                = <&out OUT_USB>
+                , <&to L_GRAPHITE_WIN>
+                , <&rgb_ug RGB_COLOR_HSB(145,90,30)>;
         };
     };
 
     keymap {
         compatible = "zmk,keymap";
 
-        default_layer {
-            // ---------------------------------------------------------------------------------------------------------------------------------
-            // |  F1   |  F2 |  F3 |  F4  |  F5  |                                                               |  F6   |  F7   |  F8  |   F9  |  F10 |
-            // |  =    |  1  |  2  |  3   |  4   |  5   |                                                 |  6   |   7   |   8   |  9   |   0   |   -  |
-            // |  TAB  |  Q  |  W  |  E   |  R   |  T   |                                                 |  Y   |   U   |   I   |  O   |   P   |   \  |
-            // |  ESC  |  A  |  S  |  D   |  F   |  G   |                                                 |  H   |   J   |   K   |  L   |   ;   |   '  |
-            // |   `   |  Z  |  X  |  C   |  V   |  B   | LSHFT | LCTRL | LOWER | | LGUI  | RCTRL | RSHFT |  N   |   M   |   ,   |  .   |   /   | PGUP |
-            // | MAGIC | HOME| END | LEFT | RIGHT|      | BSPC  | DEL   | LALT  | | RALT  | RET   | SPACE |      |  UP   | DOWN  |  [   |   ]   | PGDN |
-
+        /* ====================================================================
+         * Layer 0: GRAPHITE_MAC (Default)
+         * HRMs: CAGS -> Ctrl(N/I), LALT(R/E for Helix!), Cmd(T/A), Shift(S/H)
+         * ================================================================== */
+        layer_graphite_mac {
             bindings = <
-            &kp F1         &kp F2   &kp F3      &kp F4      &kp F5                                                                                         &kp F6  &kp F7      &kp F8      &kp F9      &kp F10
-            &kp EQUAL      &kp N1   &kp N2      &kp N3      &kp N4      &kp N5                                                                     &kp N6  &kp N7  &kp N8      &kp N9      &kp N0      &kp MINUS
-            &kp TAB        &kp Q    &kp W       &kp E       &kp R       &kp T                                                                      &kp Y   &kp U   &kp I       &kp O       &kp P       &kp BSLH
-            &kp ESC        &kp A    &kp S       &kp D       &kp F       &kp G                                                                      &kp H   &kp J   &kp K       &kp L       &kp SEMI    &kp SQT
-            &kp GRAVE      &kp Z    &kp X       &kp C       &kp V       &kp B   &kp LSHFT   &kp LCTRL   &layer_td  &kp LGUI  &kp RCTRL &kp RSHFT   &kp N   &kp M   &kp COMMA   &kp DOT     &kp FSLH    &kp PG_UP
-            &magic MAGIC 0 &kp HOME &kp END     &kp LEFT    &kp RIGHT           &kp BSPC    &kp DEL     &kp LALT   &kp RALT  &kp RET   &kp SPACE           &kp UP  &kp DOWN    &kp LBKT    &kp RBKT    &kp PG_DN
+                &kp F1            &kp F2            &kp F3            &kp F4              &kp F5                                                                                                     &kp F6             &kp F7            &kp F8            &kp F9            &kp F10
+                &kp EQUAL         &kp N1            &kp N2            &kp N3              &kp N4            &kp N5                                                                     &kp N6        &kp N7             &kp N8            &kp N9            &kp N0            &kp MINUS
+                &kp TAB           &kp B             &kp L             &kp D               &kp W             &kp Z                                                                      &kp SQT       &kp F              &kp O             &kp U             &kp J             &kp BSLH
+                &kp ESC           &hml LCTRL N      &hml LALT R       &hml LGUI T         &hml_s LSHFT S    &kp G                                                                      &kp Y         &hmr_s RSHFT H     &hmr RGUI A       &hmr LALT E       &hmr RCTRL I      &kp SEMI
+                &kp GRAVE         &kp Q             &kp X             &kp M               &kp C             &kp V    &lt_thumb L_NAV_MAC BSPC  &lt_thumb L_SYMBOL TAB  &lt_thumb L_NUMBER ESC  &lt_sk L_FUNCTION LSHFT  &lt_thumb L_SPECIAL RET  &kp SPACE   &kp K             &kp P             &kp COMMA         &kp DOT           &kp FSLH          &kp LSHFT
+                &magic L_MAGIC 0  &kp HOME          &kp END           &kp LEFT            &kp RIGHT                  &kp DEL                   &kp LG(Z)               &kp LG(LS(Z))         &kp LG(V)              &key_repeat              &caps_word  &kp UP            &kp DOWN          &kp LBKT          &kp RBKT          &mo L_FUNCTION
             >;
         };
 
-        lower_layer {
+        /* ====================================================================
+         * Layer 1: GRAPHITE_WIN
+         * HRMs: GACS -> Win(N/I), LALT(R/E), Ctrl(T/A), Shift(S/H)
+         * Primary shortcut finger (Middle: T/A) stays identical to macOS!
+         * ================================================================== */
+        layer_graphite_win {
             bindings = <
-            &kp C_BRI_DN      &kp C_BRI_UP        &kp C_PREV      &kp C_NEXT      &kp C_PP                                                                                                           &kp C_MUTE   &kp C_VOL_DN &kp C_VOL_UP  &none           &kp PAUSE_BREAK
-            &trans            &none               &none           &none           &none           &kp HOME                                                                              &kp LPAR     &kp KP_NUM   &kp KP_EQUAL &kp KP_DIVIDE &kp KP_MULTIPLY &kp PSCRN
-            &trans            &none               &none           &kp UP          &none           &kp END                                                                               &kp RPAR     &kp KP_N7    &kp KP_N8    &kp KP_N9     &kp KP_MINUS    &kp SLCK
-            &trans            &none               &kp LEFT        &kp DOWN        &kp RIGHT       &kp PG_UP                                                                             &kp PRCNT    &kp KP_N4    &kp KP_N5    &kp KP_N6     &kp KP_PLUS     &none
-            &trans            &kp K_CMENU         &none           &kp F11         &kp F12         &kp PG_DN       &trans      &trans      &to DEFAULT &trans      &trans      &trans    &kp COMMA    &kp KP_N1    &kp KP_N2    &kp KP_N3     &kp KP_ENTER    &trans
-            &trans            &kp CAPS            &kp INS         &kp F11         &kp F12                         &trans      &trans      &trans      &trans      &trans      &trans                 &kp KP_N0    &kp KP_N0    &kp KP_DOT    &kp KP_ENTER    &trans
+                &kp F1            &kp F2            &kp F3            &kp F4              &kp F5                                                                                                     &kp F6             &kp F7            &kp F8            &kp F9            &kp F10
+                &kp EQUAL         &kp N1            &kp N2            &kp N3              &kp N4            &kp N5                                                                     &kp N6        &kp N7             &kp N8            &kp N9            &kp N0            &kp MINUS
+                &kp TAB           &kp B             &kp L             &kp D               &kp W             &kp Z                                                                      &kp SQT       &kp F              &kp O             &kp U             &kp J             &kp BSLH
+                &kp ESC           &hml LGUI N       &hml LALT R       &hml LCTRL T        &hml_s LSHFT S    &kp G                                                                      &kp Y         &hmr_s RSHFT H     &hmr RCTRL A      &hmr LALT E       &hmr RGUI I       &kp SEMI
+                &kp GRAVE         &kp Q             &kp X             &kp M               &kp C             &kp V    &lt_thumb L_NAV_WIN BSPC  &lt_thumb L_SYMBOL TAB  &lt_thumb L_NUMBER ESC  &lt_sk L_FUNCTION LSHFT  &lt_thumb L_SPECIAL RET  &kp SPACE   &kp K             &kp P             &kp COMMA         &kp DOT           &kp FSLH          &kp LSHFT
+                &magic L_MAGIC 0  &kp HOME          &kp END           &kp LEFT            &kp RIGHT                  &kp DEL                   &kp LC(Z)               &kp LC(Y)             &kp LC(V)              &key_repeat              &caps_word  &kp UP            &kp DOWN          &kp LBKT          &kp RBKT          &mo L_FUNCTION
             >;
         };
 
-        magic_layer {
+        /* ====================================================================
+         * Layer 2: GRAPHITE_NOHRM (Zero-latency Graphite; HRMs disabled)
+         * ================================================================== */
+        layer_graphite_nohrm {
             bindings = <
-            &bt BT_CLR        &none               &none           &none           &none                                                                                                           &none      &none      &none      &none      &bt BT_CLR_ALL
-            &none             &none               &none           &none           &none           &none                                                                                &none      &none      &none      &none      &none      &none
-            &none             &rgb_ug RGB_SPI     &rgb_ug RGB_SAI &rgb_ug RGB_HUI &rgb_ug RGB_BRI &rgb_ug RGB_TOG                                                                      &none      &none      &none      &none      &none      &none
-            &bootloader       &rgb_ug RGB_SPD     &rgb_ug RGB_SAD &rgb_ug RGB_HUD &rgb_ug RGB_BRD &rgb_ug RGB_EFF                                                                      &none      &none      &none      &none      &none      &bootloader
-            &sys_reset        &none               &none           &none           &none           &none           &bt_2     &bt_3     &none            &none     &none     &none       &none      &none      &none      &none      &none      &sys_reset
-            &none             &none               &none           &none           &none                           &bt_0     &bt_1     &out OUT_USB     &none     &none     &none                  &none      &none      &none      &none      &to FACTORY_TEST
+                &kp F1            &kp F2            &kp F3            &kp F4              &kp F5                                                                                                     &kp F6             &kp F7            &kp F8            &kp F9            &kp F10
+                &kp EQUAL         &kp N1            &kp N2            &kp N3              &kp N4            &kp N5                                                                     &kp N6        &kp N7             &kp N8            &kp N9            &kp N0            &kp MINUS
+                &kp TAB           &kp B             &kp L             &kp D               &kp W             &kp Z                                                                      &kp SQT       &kp F              &kp O             &kp U             &kp J             &kp BSLH
+                &kp ESC           &kp N             &kp R             &kp T               &kp S             &kp G                                                                      &kp Y         &kp H              &kp A             &kp E             &kp I             &kp SEMI
+                &kp LSHFT         &kp Q             &kp X             &kp M               &kp C             &kp V    &lt_thumb L_NAV_MAC BSPC  &lt_thumb L_SYMBOL TAB  &lt_thumb L_NUMBER ESC  &lt_sk L_FUNCTION LSHFT  &lt_thumb L_SPECIAL RET  &kp SPACE   &kp K             &kp P             &kp COMMA         &kp DOT           &kp FSLH          &kp RSHFT
+                &magic L_MAGIC 0  &kp LCTRL         &kp LALT          &kp LGUI            &kp RIGHT                  &kp DEL                   &kp LGUI                &kp LCTRL             &kp RALT               &key_repeat              &caps_word  &kp UP            &kp DOWN          &kp LBKT          &kp RBKT          &mo L_FUNCTION
             >;
         };
 
-        factory_test_layer {
+        /* ====================================================================
+         * Layer 3: QWERTY_MAC (Fallback QWERTY + Mac CAGS HRMs)
+         * ================================================================== */
+        layer_qwerty_mac {
             bindings = <
-            &kp N0   &kp N6   &kp N2   &kp N8   &kp N4                                                                              &kp N4   &kp N8   &kp N2   &kp N6   &kp N0
-            &kp N1   &kp N7   &kp N3   &kp N9   &kp N5   &kp N0                                                            &kp N0   &kp N5   &kp N9   &kp N3   &kp N7   &kp N1
-            &kp N2   &kp N8   &kp N4   &kp N0   &kp N6   &kp N1                                                            &kp N1   &kp N6   &kp N0   &kp N4   &kp N8   &kp N2
-            &kp N3   &kp N9   &kp N5   &kp N1   &kp N7   &kp N2                                                            &kp N2   &kp N7   &kp N1   &kp N5   &kp N9   &kp N3
-            &kp N4   &kp N0   &kp N6   &kp N2   &kp N8   &kp N3   &kp N4   &kp N5   &kp N6      &kp N6   &kp N5   &kp N4   &kp N3   &kp N8   &kp N2   &kp N6   &kp N0   &kp N4
-            &kp N5   &kp N1   &kp N7   &kp N3   &kp N9            &kp N7   &kp N8   &kp N9      &kp N9   &kp N8   &kp N7            &kp N9   &kp N3   &kp N7   &kp N1   &kp N5
+                &kp F1            &kp F2            &kp F3            &kp F4              &kp F5                                                                                                     &kp F6             &kp F7            &kp F8            &kp F9            &kp F10
+                &kp EQUAL         &kp N1            &kp N2            &kp N3              &kp N4            &kp N5                                                                     &kp N6        &kp N7             &kp N8            &kp N9            &kp N0            &kp MINUS
+                &kp TAB           &kp Q             &kp W             &kp E               &kp R             &kp T                                                                      &kp Y         &kp U              &kp I             &kp O             &kp P             &kp BSLH
+                &kp ESC           &hml LCTRL A      &hml LALT S       &hml LGUI D         &hml_s LSHFT F    &kp G                                                                      &kp H         &hmr_s RSHFT J     &hmr RGUI K       &hmr LALT L       &hmr RCTRL SEMI   &kp SQT
+                &kp GRAVE         &kp Z             &kp X             &kp C               &kp V             &kp B    &lt_thumb L_NAV_MAC BSPC  &lt_thumb L_SYMBOL TAB  &lt_thumb L_NUMBER ESC  &lt_sk L_FUNCTION LSHFT  &lt_thumb L_SPECIAL RET  &kp SPACE   &kp N             &kp M             &kp COMMA         &kp DOT           &kp FSLH          &kp LSHFT
+                &magic L_MAGIC 0  &kp HOME          &kp END           &kp LEFT            &kp RIGHT                  &kp DEL                   &kp LG(Z)               &kp LG(LS(Z))         &kp LG(V)              &key_repeat              &caps_word  &kp UP            &kp DOWN          &kp LBKT          &kp RBKT          &mo L_FUNCTION
+            >;
+        };
+
+        /* ====================================================================
+         * Layer 4: QWERTY_WIN (Fallback QWERTY + Win GACS HRMs)
+         * ================================================================== */
+        layer_qwerty_win {
+            bindings = <
+                &kp F1            &kp F2            &kp F3            &kp F4              &kp F5                                                                                                     &kp F6             &kp F7            &kp F8            &kp F9            &kp F10
+                &kp EQUAL         &kp N1            &kp N2            &kp N3              &kp N4            &kp N5                                                                     &kp N6        &kp N7             &kp N8            &kp N9            &kp N0            &kp MINUS
+                &kp TAB           &kp Q             &kp W             &kp E               &kp R             &kp T                                                                      &kp Y         &kp U              &kp I             &kp O             &kp P             &kp BSLH
+                &kp ESC           &hml LGUI A       &hml LALT S       &hml LCTRL D        &hml_s LSHFT F    &kp G                                                                      &kp H         &hmr_s RSHFT J     &hmr RCTRL K      &hmr LALT L       &hmr RGUI SEMI    &kp SQT
+                &kp GRAVE         &kp Z             &kp X             &kp C               &kp V             &kp B    &lt_thumb L_NAV_WIN BSPC  &lt_thumb L_SYMBOL TAB  &lt_thumb L_NUMBER ESC  &lt_sk L_FUNCTION LSHFT  &lt_thumb L_SPECIAL RET  &kp SPACE   &kp N             &kp M             &kp COMMA         &kp DOT           &kp FSLH          &kp LSHFT
+                &magic L_MAGIC 0  &kp HOME          &kp END           &kp LEFT            &kp RIGHT                  &kp DEL                   &kp LC(Z)               &kp LC(Y)             &kp LC(V)              &key_repeat              &caps_word  &kp UP            &kp DOWN          &kp LBKT          &kp RBKT          &mo L_FUNCTION
+            >;
+        };
+
+        /* ====================================================================
+         * Layer 5: QWERTY_NOHRM (Pure QWERTY for gaming / sharing)
+         * ================================================================== */
+        layer_qwerty_nohrm {
+            bindings = <
+                &kp F1            &kp F2            &kp F3            &kp F4              &kp F5                                                                                                     &kp F6             &kp F7            &kp F8            &kp F9            &kp F10
+                &kp EQUAL         &kp N1            &kp N2            &kp N3              &kp N4            &kp N5                                                                     &kp N6        &kp N7             &kp N8            &kp N9            &kp N0            &kp MINUS
+                &kp TAB           &kp Q             &kp W             &kp E               &kp R             &kp T                                                                      &kp Y         &kp U              &kp I             &kp O             &kp P             &kp BSLH
+                &kp ESC           &kp A             &kp S             &kp D               &kp F             &kp G                                                                      &kp H         &kp J              &kp K             &kp L             &kp SEMI          &kp SQT
+                &kp LSHFT         &kp Z             &kp X             &kp C               &kp V             &kp B    &kp BSPC                  &kp TAB                 &kp ESC               &kp LSHFT              &kp RET                  &kp SPACE   &kp N             &kp M             &kp COMMA         &kp DOT           &kp FSLH          &kp RSHFT
+                &magic L_MAGIC 0  &kp LCTRL         &kp LALT          &kp LGUI            &kp RIGHT                  &kp DEL                   &kp LALT                &kp LCTRL             &kp RALT               &kp RGUI                 &kp SPACE   &kp UP            &kp DOWN          &kp LBKT          &kp RBKT          &mo L_FUNCTION
+            >;
+        };
+
+        /* ====================================================================
+         * Layer 6: SYMBOL (Python / SQL / Rust — 3x10 parity with MacBook!)
+         *   Left : ~ @ # $ %  /  ! - = _ &  /  \ + * / `
+         *   Right: ^ [ ] < >  /  | ( ) : ;  /  ? { } " '
+         * ================================================================== */
+        layer_symbol {
+            bindings = <
+                &trans            &trans            &trans            &trans              &trans                                                                                                     &trans             &trans            &trans            &trans            &trans
+                &trans            &trans            &trans            &trans              &trans            &trans                                                                     &trans        &trans             &trans            &trans            &trans            &trans
+                &trans            &kp TILDE         &kp AT            &kp HASH            &kp DLLR          &kp PRCNT                                                                  &kp CARET     &kp LBKT           &kp RBKT          &kp LT            &kp GT            &trans
+                &trans            &kp EXCL          &kp MINUS         &kp EQUAL           &kp UNDER         &kp AMPS                                                                   &kp PIPE      &kp LPAR           &kp RPAR          &kp COLON         &kp SEMI          &trans
+                &trans            &kp BSLH          &kp PLUS          &kp ASTRK           &kp FSLH          &kp GRAVE  &trans                  &trans                  &trans                &trans                 &trans                   &trans      &kp QMARK         &kp LBRC          &kp RBRC          &kp DQT           &kp SQT           &trans
+                &trans            &trans            &trans            &trans              &trans                       &trans                  &trans                  &trans                &trans                 &trans                   &trans      &trans            &trans            &trans            &trans            &trans
+            >;
+        };
+
+        /* ====================================================================
+         * Layer 7: SPECIAL (Norwegian æ, ø, å + EurKEY symbols)
+         * Mapped to Graphite's right-hand vowel block:
+         *   O -> ø (RA(L)), A -> å (RA(W)), E -> æ (RA(Q))
+         *   + Shift produces Ø, Å, Æ natively!
+         * ================================================================== */
+        layer_special {
+            bindings = <
+                &trans            &trans            &trans            &trans              &trans                                                                                                     &trans             &trans            &trans            &trans            &trans
+                &trans            &trans            &trans            &trans              &trans            &trans                                                                     &trans        &trans             &trans            &trans            &trans            &trans
+                &trans            &none             &none             &none               &none             &none                                                                      &kp EU_LGU    &kp EU_RGU         &kp NO_OE         &kp EU_DEG        &kp EU_NDAS       &trans
+                &trans            &kp LCTRL         &kp LALT          &kp LGUI            &kp LSHFT         &none                                                                      &kp EU_MDAS   &kp EU_SECT        &kp NO_AA         &kp NO_AE         &kp EU_EURO       &trans
+                &trans            &none             &none             &none               &none             &none      &trans                  &trans                  &trans                &trans                 &trans                   &trans      &kp EU_PM         &kp EU_SUP2       &kp EU_SUP3       &none             &none             &trans
+                &trans            &trans            &trans            &trans              &trans                       &trans                  &trans                  &trans                &trans                 &trans                   &trans      &trans            &trans            &trans            &trans            &trans
+            >;
+        };
+
+        /* ====================================================================
+         * Layer 8: NUMBER (Right-hand numpad + Left-hand operators)
+         * ================================================================== */
+        layer_number {
+            bindings = <
+                &trans            &trans            &trans            &trans              &trans                                                                                                     &trans             &trans            &trans            &trans            &trans
+                &trans            &trans            &trans            &trans              &trans            &trans                                                                     &trans        &trans             &trans            &trans            &trans            &trans
+                &trans            &none             &kp PLUS          &kp MINUS           &kp ASTRK         &kp FSLH                                                                   &kp EQUAL     &kp N7             &kp N8            &kp N9            &kp COLON         &trans
+                &trans            &kp LCTRL         &kp LALT          &kp LGUI            &kp LSHFT         &kp UNDER                                                                  &kp MINUS     &kp N4             &kp N5            &kp N6            &kp N0            &trans
+                &trans            &none             &kp LT            &kp EQUAL           &kp GT            &kp PRCNT  &trans                  &trans                  &trans                &trans                 &trans                   &kp N0      &kp PLUS          &kp N1            &kp N2            &kp N3            &kp DOT           &trans
+                &trans            &trans            &trans            &trans              &trans                       &trans                  &trans                  &trans                &trans                 &trans                   &trans      &kp COMMA         &kp DOT           &trans            &trans            &trans
+            >;
+        };
+
+        /* ====================================================================
+         * Layer 9: NAV_MAC (Inverted-T Arrows + macOS Word/Line/Clipboard)
+         *   Left col (Index): Word<- / Left / Line<-
+         *   Mid  col (Mid)  : Up / Down
+         *   Right col (Ring): Word-> / Right / Line->
+         * ================================================================== */
+        layer_nav_mac {
+            bindings = <
+                &trans            &trans            &trans            &trans              &trans                                                                                                     &trans             &trans            &trans            &trans            &trans
+                &trans            &trans            &trans            &trans              &trans            &trans                                                                     &trans        &trans             &trans            &trans            &trans            &trans
+                &trans            &none             &kp LG(LS(LBKT))  &kp LG(LS(RBKT))    &kp LG(W)         &kp LG(T)                                                                  &none         &kp LA(LEFT)       &kp UP            &kp LA(RIGHT)     &kp PG_UP         &trans
+                &trans            &kp LCTRL         &kp LALT          &kp LGUI            &kp LSHFT         &none                                                                      &none         &kp LEFT           &kp DOWN          &kp RIGHT         &kp PG_DN         &kp DEL
+                &trans            &kp LG(Z)         &kp LG(X)         &kp LG(C)           &kp LG(V)         &kp LG(LS(Z))  &trans              &trans                  &trans                &trans                 &trans                   &trans      &none             &kp LG(LEFT)      &none             &kp LG(RIGHT)     &kp BSPC          &trans
+                &trans            &trans            &trans            &trans              &trans                           &trans              &trans                  &trans                &trans                 &trans                   &trans      &trans            &trans            &trans            &trans            &trans
+            >;
+        };
+
+        /* ====================================================================
+         * Layer 10: NAV_WIN (Inverted-T Arrows + Windows Word/Line/Clipboard)
+         * Identical finger positions to NAV_MAC!
+         * ================================================================== */
+        layer_nav_win {
+            bindings = <
+                &trans            &trans            &trans            &trans              &trans                                                                                                     &trans             &trans            &trans            &trans            &trans
+                &trans            &trans            &trans            &trans              &trans            &trans                                                                     &trans        &trans             &trans            &trans            &trans            &trans
+                &trans            &none             &kp LC(LS(TAB))   &kp LC(TAB)         &kp LC(W)         &kp LC(T)                                                                  &none         &kp LC(LEFT)       &kp UP            &kp LC(RIGHT)     &kp PG_UP         &trans
+                &trans            &kp LGUI          &kp LALT          &kp LCTRL           &kp LSHFT         &none                                                                      &none         &kp LEFT           &kp DOWN          &kp RIGHT         &kp PG_DN         &kp DEL
+                &trans            &kp LC(Z)         &kp LC(X)         &kp LC(C)           &kp LC(V)         &kp LC(Y)      &trans              &trans                  &trans                &trans                 &trans                   &trans      &none             &kp HOME          &none             &kp END           &kp BSPC          &trans
+                &trans            &trans            &trans            &trans              &trans                           &trans              &trans                  &trans                &trans                 &trans                   &trans      &trans            &trans            &trans            &trans            &trans
+            >;
+        };
+
+        /* ====================================================================
+         * Layer 11: FUNCTION (F1..F12 + Media + Brightness)
+         * ================================================================== */
+        layer_function {
+            bindings = <
+                &trans            &trans            &trans            &trans              &trans                                                                                                     &trans             &trans            &trans            &trans            &trans
+                &trans            &trans            &trans            &trans              &trans            &trans                                                                     &trans        &trans             &trans            &trans            &trans            &trans
+                &trans            &kp C_BRI_DN      &kp C_BRI_UP      &kp C_PREV          &kp C_NEXT        &kp C_PP                                                                   &kp F12       &kp F7             &kp F8            &kp F9            &kp PSCRN         &trans
+                &trans            &kp LCTRL         &kp LALT          &kp LGUI            &kp LSHFT         &kp C_MUTE                                                                 &kp F11       &kp F4             &kp F5            &kp F6            &kp SLCK          &trans
+                &trans            &none             &none             &kp C_VOL_DN        &kp C_VOL_UP      &none      &trans                  &trans                  &trans                &trans                 &trans                   &trans      &kp F10           &kp F1            &kp F2            &kp F3            &kp PAUSE_BREAK   &trans
+                &trans            &trans            &trans            &trans              &trans                       &trans                  &trans                  &trans                &trans                 &trans                   &trans      &trans            &trans            &trans            &trans            &trans
+            >;
+        };
+
+        /* ====================================================================
+         * Layer 12: MAGIC (Bluetooth + OS Switch + Layout Switch + RGB + Boot)
+         *   Left Number Row : 1=BT0(Mac)  2=BT1(Win)  3=BT2(Mac)  4=BT3(Win)  5=BT_CLR
+         *   Left Top Row    : B=USB(Mac)  L=USB(Win)
+         *   Right Home Row  : Y=Graphite_Mac  H=Graphite_Win  A=Graphite_NoHRM
+         *   Right Bottom Row: K=QWERTY_Mac    P=QWERTY_Win    ,=QWERTY_NoHRM
+         * ================================================================== */
+        layer_magic {
+            bindings = <
+                &bt BT_CLR        &none             &none             &none               &none                                                                                                      &none              &none             &none             &none             &bt BT_CLR_ALL
+                &none             &bt_mac           &bt_win           &bt_2_mac           &bt_3_win         &bt BT_CLR                                                                 &none         &none              &none             &none             &none             &none
+                &none             &usb_mac          &usb_win          &rgb_ug RGB_SPI     &rgb_ug RGB_SAI   &rgb_ug RGB_HUI                                                            &none         &none              &none             &none             &none             &none
+                &bootloader       &rgb_ug RGB_TOG   &rgb_ug RGB_EFF   &rgb_ug RGB_BRI     &rgb_ug RGB_BRD   &rgb_ug RGB_HUD                                                            &to L_GRAPHITE_MAC  &to L_GRAPHITE_WIN  &to L_GRAPHITE_NOHRM  &none       &none             &bootloader
+                &sys_reset        &none             &none             &none               &none             &none      &bt_mac                 &bt_win                 &out OUT_USB          &none                  &none                    &none       &to L_QWERTY_MAC    &to L_QWERTY_WIN    &to L_QWERTY_NOHRM    &none       &none             &sys_reset
+                &none             &none             &none             &none               &none                        &bt_2_mac               &bt_3_win               &none                 &none                  &none                    &none       &none               &none               &none                 &none       &none
             >;
         };
     };

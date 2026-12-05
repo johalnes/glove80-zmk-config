@@ -1,0 +1,35 @@
+[
+  [
+    { "label": "b", "popup": { "main": { "label": "1" } } },
+    { "label": "l", "popup": { "main": { "label": "2" } } },
+    { "label": "d", "popup": { "main": { "label": "3" } } },
+    { "label": "w", "popup": { "main": { "label": "4" } } },
+    { "label": "z", "popup": { "main": { "label": "5" } } },
+    { "label": "'", "popup": { "main": { "label": "\"" }, "relevant": [ { "label": "6" }, { "label": "`" } ] } },
+    { "label": "f", "popup": { "main": { "label": "7" } } },
+    { "label": "o", "popup": { "main": { "label": "ø" }, "relevant": [ { "label": "8" }, { "label": "ö" }, { "label": "ó" }, { "label": "ò" }, { "label": "ô" } ] } },
+    { "label": "u", "popup": { "main": { "label": "9" }, "relevant": [ { "label": "ü" }, { "label": "ú" }, { "label": "ù" } ] } },
+    { "label": "j", "popup": { "main": { "label": "0" } } }
+  ],
+  [
+    { "label": "n", "popup": { "relevant": [ { "label": "ñ" } ] } },
+    { "label": "r" },
+    { "label": "t" },
+    { "label": "s", "popup": { "relevant": [ { "label": "ß" }, { "label": "§" } ] } },
+    { "label": "g" },
+    { "label": "y", "popup": { "relevant": [ { "label": "ý" } ] } },
+    { "label": "h" },
+    { "label": "a", "popup": { "main": { "label": "å" }, "relevant": [ { "label": "æ" }, { "label": "ä" }, { "label": "á" }, { "label": "à" } ] } },
+    { "label": "e", "popup": { "main": { "label": "æ" }, "relevant": [ { "label": "é" }, { "label": "è" }, { "label": "ê" }, { "label": "ë" }, { "label": "€" } ] } },
+    { "label": "i", "popup": { "relevant": [ { "label": "í" }, { "label": "ì" }, { "label": "î" } ] } }
+  ],
+  [
+    { "label": "q" },
+    { "label": "x" },
+    { "label": "m" },
+    { "label": "c", "popup": { "relevant": [ { "label": "ç" } ] } },
+    { "label": "v" },
+    { "label": "k" },
+    { "label": "p", "popup": { "relevant": [ { "label": "/" }, { "label": "_" }, { "label": "-" } ] } }
+  ]
+]

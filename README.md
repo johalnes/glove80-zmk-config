@@ -1,37 +1,47 @@
-# MoErgo Glove80 Custom Configuration for ZMK
+# Glove80 ZMK Config — Graphite + QWERTY • Dual-OS (Mac/Win) • Python / SQL / Rust • Norwegian
 
-![MoErgo Logo](moergo_logo.png)
+Cross-platform ergonomic keyboard setup designed for **Python, SQL, Rust**, **Helix**, **English + Norwegian (`æ`, `ø`, `å`)**, and seamless **macOS ↔ Windows** switching.
 
-This repo is the official ZMK configuration of the MoErgo Glove80 wireless split contoured keyboard. Use it to develop your own keymap and easily build your own ZMK firmware to run on your Glove80.
+- **Visual Interactive Editor**: Open this repo directly in **[Nick Coutsos's Keymap Editor](https://nickcoutsos.github.io/keymap-editor/)** for two-way visual editing.
+- **Automated Visual Diagram**: Every push to `config/glove80.keymap` renders an updated SVG via `keymap-drawer` below.
+- **Host Dotfiles (Kanata / Ghostty / WezTerm / Helix)**: Managed in [`johalnes/dev-environmet`](https://github.com/johalnes/dev-environmet).
+- **Android Touchscreen (HeliBoard)**: Import [`android/graphite_no.json`](android/graphite_no.json) (Graphite with long-press `a→å`, `e→æ`, `o→ø`).
 
-**NOTE: You can also customize the layout of your Glove80 keyboard with the Glove80 Layout Editor webapp. For most users Glove80 Layout Editor is the recommended and simpler option. More information is available at the official MoErgo Glove80 Support site (see resources below).**
+---
 
-These steps will get you using your keymap on your keyboard in the fastest time possible. It uses the GitHub Actions feature to build your firmware online.
+## Visual Keymap Diagram
 
-If you are looking to dig deeper into ZMK and develop new functionality, it is recommended to follow the steps of installing ZMK as found on the official ZMK documentation site (linked below).
+![Glove80 Keymap](keymap-drawer/glove80.svg)
 
-## Resources
-- The [official MoErgo Glove80 Support](https://moergo.com/glove80-support) web site. Glove80 documentation and other technical resources.
-- The [official MoErgo Discord Server](https://moergo.com/discord). Instant conversations with other Glove80 users.
+*(Rendered automatically by `.github/workflows/draw-keymaps.yml` on push.)*
 
-- The [official ZMK Documentation](https://zmk.dev/docs) web site. Find the answers to many of your questions about ZMK Firmware.
-- The [official ZMK Discord Server](https://discord.gg/8cfMkQksSB). Instant conversations with other ZMK developers and users. Great technical resource!
+---
 
-- The [official Glove80 ZMK Distribution](https://github.com/moergo-sc/zmk). Repositiory for ZMK firmware customized for Glove80. 
- 
-## Instructions
-1. Log into, or sign up for, your personal GitHub account.
-2. Create your own repository using this repository as a template ([instructions](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)) and check it out on your local computer.
-3. Edit the keymap file(s) to suit your needs
-4. Commit and push your changes to your personal repo. Upon pushing it, GitHub Actions will start building a new version of your firmware with the updated keymap.
+## Key Features
 
-## Firmware Files
-To locate your firmware files and reflash your Glove80...
-1. log into GitHub and navigate to your personal config repository you just uploaded your keymap changes to.
-2. Click "Actions" in the main navigation, and in the left navigation click the "Build" link.
-3. Select the desired workflow run in the centre area of the page (based on date and time of the build you wish to use). You can also start a new build from this page by clicking the "Run workflow" button.
-4. After clicking the desired workflow run, you should be presented with a section at the bottom of the page called "Artifacts". This section contains the results of your build, in a file called "glove80.uf2"
-5. Download the glove80.uf2
-6. Flash the firmware to Glove80 according to the user documentation on the official Glove80 Glove80 Support website (linked above)
+- **Dual Base Layouts**: **Graphite** (default, standard US shift-pairs) + **QWERTY** fallback + **NoHRM** modes for gaming/bursts.
+- **TailorKey-Style Dual-OS Switching**:
+  - `Magic + 1` → **BT0 (macOS)** + `GRAPHITE_MAC` (blue glow)
+  - `Magic + 2` → **BT1 (Windows)** + `GRAPHITE_WIN` (green glow)
+  - `Magic + B` / `L` → **USB Mac** / **USB Win**
+  - `Magic + Y / H / A` → **Graphite** (`Mac` / `Win` / `NoHRM`)
+  - `Magic + K / P / ,` → **QWERTY** (`Mac` / `Win` / `NoHRM`)
+- **Bilateral Home-Row Mods (`CAGS` on Mac ↔ `GACS` on Win)**:
+  - Middle finger (`T`/`A`) is always your primary shortcut mod (`Cmd` on Mac, `Ctrl` on Win).
+  - Both ring fingers (`R`/`E`) emit **`LALT`** so Helix `Alt-*` commands work with either hand.
+- **Python / SQL / Rust `SYMBOL` Layer** (Hold Left Thumb T2): 3×10 matrix matching MacBook Kanata 1:1.
+- **Norwegian `SPECIAL` Layer** (Hold Right Thumb T2): `O → ø`, `A → å`, `E → æ` via **EurKEY `RALT`** (`RA(L)`, `RA(W)`, `RA(Q)`), identical on macOS and Windows.
+- **Helix + Inverted-T `NAV` Layer** (Hold Left Thumb T1): Inverted-T arrows flanked by word/line jumps + OS-translated clipboard/tab shortcuts, with pure zero-latency `Space` and `Esc`.
 
-Your keyboard is now ready to use.
+---
+
+## Building & Flashing
+
+1. Push to `main` → **GitHub Actions** automatically builds `glove80.uf2` (download from the **Actions** tab) and updates `keymap-drawer/glove80.svg`.
+2. Or build locally with `./build.sh` (macOS/Linux) or `build.bat` (Windows).
+3. Put each Glove80 half into bootloader mode (`Magic + Esc/Semi` or double-tap reset) and copy `glove80.uf2` to both halves.
+
+## Host Prerequisites
+
+- Install **EurKEY** on macOS and Windows (US ANSI base, zero dead keys, `AltGr/Right Option + Q/W/L = æ/å/ø`).
+- On macOS terminals (configured in `dev-environmet`): set **Left Option = Alt**, **Right Option = Normal/EurKEY** (`macos-option-as-alt = left` in Ghostty).
