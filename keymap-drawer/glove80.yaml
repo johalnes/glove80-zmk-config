@@ -1,0 +1,1055 @@
+layout: {zmk_keyboard: glove80}
+layers:
+  graphite_mac:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - '='
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - '-'
+  - Tab
+  - B
+  - L
+  - D
+  - W
+  - Z
+  - ''''
+  - F
+  - O
+  - U
+  - J
+  - \
+  - Esc
+  - {t: N, h: Ctrl}
+  - {t: R, h: Alt}
+  - {t: T, h: Cmd/Win}
+  - {t: S, h: Shift}
+  - G
+  - Y
+  - {t: H, h: Shift}
+  - {t: A, h: Cmd/Win}
+  - {t: E, h: Alt}
+  - {t: I, h: Ctrl}
+  - ;
+  - '`'
+  - Q
+  - X
+  - M
+  - C
+  - V
+  - {t: Bksp, h: nav_mac}
+  - {t: Tab, h: symbol}
+  - {t: Esc, h: number}
+  - {t: Shift, h: function}
+  - {t: Enter, h: special}
+  - Space
+  - K
+  - P
+  - ','
+  - .
+  - /
+  - Shift
+  - {t: RGB Stat, h: Magic}
+  - HOME
+  - END
+  - ←
+  - →
+  - Del
+  - Undo
+  - Redo
+  - Paste
+  - Repeat
+  - Caps Word
+  - ↑
+  - ↓
+  - '['
+  - ']'
+  - function
+  graphite_win:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - '='
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - '-'
+  - Tab
+  - B
+  - L
+  - D
+  - W
+  - Z
+  - ''''
+  - F
+  - O
+  - U
+  - J
+  - \
+  - Esc
+  - {t: N, h: Cmd/Win}
+  - {t: R, h: Alt}
+  - {t: T, h: Ctrl}
+  - {t: S, h: Shift}
+  - G
+  - Y
+  - {t: H, h: Shift}
+  - {t: A, h: Ctrl}
+  - {t: E, h: Alt}
+  - {t: I, h: Cmd/Win}
+  - ;
+  - '`'
+  - Q
+  - X
+  - M
+  - C
+  - V
+  - {t: Bksp, h: nav_win}
+  - {t: Tab, h: symbol}
+  - {t: Esc, h: number}
+  - {t: Shift, h: function}
+  - {t: Enter, h: special}
+  - Space
+  - K
+  - P
+  - ','
+  - .
+  - /
+  - Shift
+  - {t: RGB Stat, h: Magic}
+  - HOME
+  - END
+  - ←
+  - →
+  - Del
+  - Undo
+  - Redo
+  - Paste
+  - Repeat
+  - Caps Word
+  - ↑
+  - ↓
+  - '['
+  - ']'
+  - function
+  graphite_nohrm:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - '='
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - '-'
+  - Tab
+  - B
+  - L
+  - D
+  - W
+  - Z
+  - ''''
+  - F
+  - O
+  - U
+  - J
+  - \
+  - Esc
+  - N
+  - R
+  - T
+  - S
+  - G
+  - Y
+  - H
+  - A
+  - E
+  - I
+  - ;
+  - Shift
+  - Q
+  - X
+  - M
+  - C
+  - V
+  - {t: Bksp, h: nav_mac}
+  - {t: Tab, h: symbol}
+  - {t: Esc, h: number}
+  - {t: Shift, h: function}
+  - {t: Enter, h: special}
+  - Space
+  - K
+  - P
+  - ','
+  - .
+  - /
+  - Shift
+  - {t: RGB Stat, h: Magic}
+  - Ctrl
+  - Alt
+  - Cmd/Win
+  - →
+  - Del
+  - Cmd/Win
+  - Ctrl
+  - AltGr
+  - Repeat
+  - Caps Word
+  - ↑
+  - ↓
+  - '['
+  - ']'
+  - function
+  qwerty_mac:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - '='
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - '-'
+  - Tab
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - \
+  - Esc
+  - {t: A, h: Ctrl}
+  - {t: S, h: Alt}
+  - {t: D, h: Cmd/Win}
+  - {t: F, h: Shift}
+  - G
+  - H
+  - {t: J, h: Shift}
+  - {t: K, h: Cmd/Win}
+  - {t: L, h: Alt}
+  - {t: ;, h: Ctrl}
+  - ''''
+  - '`'
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - {t: Bksp, h: nav_mac}
+  - {t: Tab, h: symbol}
+  - {t: Esc, h: number}
+  - {t: Shift, h: function}
+  - {t: Enter, h: special}
+  - Space
+  - N
+  - M
+  - ','
+  - .
+  - /
+  - Shift
+  - {t: RGB Stat, h: Magic}
+  - HOME
+  - END
+  - ←
+  - →
+  - Del
+  - Undo
+  - Redo
+  - Paste
+  - Repeat
+  - Caps Word
+  - ↑
+  - ↓
+  - '['
+  - ']'
+  - function
+  qwerty_win:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - '='
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - '-'
+  - Tab
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - \
+  - Esc
+  - {t: A, h: Cmd/Win}
+  - {t: S, h: Alt}
+  - {t: D, h: Ctrl}
+  - {t: F, h: Shift}
+  - G
+  - H
+  - {t: J, h: Shift}
+  - {t: K, h: Ctrl}
+  - {t: L, h: Alt}
+  - {t: ;, h: Cmd/Win}
+  - ''''
+  - '`'
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - {t: Bksp, h: nav_win}
+  - {t: Tab, h: symbol}
+  - {t: Esc, h: number}
+  - {t: Shift, h: function}
+  - {t: Enter, h: special}
+  - Space
+  - N
+  - M
+  - ','
+  - .
+  - /
+  - Shift
+  - {t: RGB Stat, h: Magic}
+  - HOME
+  - END
+  - ←
+  - →
+  - Del
+  - Undo
+  - Redo
+  - Paste
+  - Repeat
+  - Caps Word
+  - ↑
+  - ↓
+  - '['
+  - ']'
+  - function
+  qwerty_nohrm:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - '='
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - '-'
+  - Tab
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - \
+  - Esc
+  - A
+  - S
+  - D
+  - F
+  - G
+  - H
+  - J
+  - K
+  - L
+  - ;
+  - ''''
+  - Shift
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - Bksp
+  - Tab
+  - Esc
+  - Shift
+  - Enter
+  - Space
+  - N
+  - M
+  - ','
+  - .
+  - /
+  - Shift
+  - {t: RGB Stat, h: Magic}
+  - Ctrl
+  - Alt
+  - Cmd/Win
+  - →
+  - Del
+  - Alt
+  - Ctrl
+  - AltGr
+  - Cmd/Win
+  - Space
+  - ↑
+  - ↓
+  - '['
+  - ']'
+  - function
+  symbol:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '~'
+  - '@'
+  - '#'
+  - $
+  - '%'
+  - ^
+  - '['
+  - ']'
+  - <
+  - '>'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '!'
+  - '-'
+  - '='
+  - _
+  - '&'
+  - '|'
+  - (
+  - )
+  - ':'
+  - ;
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - \
+  - +
+  - '*'
+  - /
+  - '`'
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '?'
+  - '{'
+  - '}'
+  - '"'
+  - ''''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  special:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - «
+  - »
+  - ø
+  - °
+  - –
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctrl
+  - Alt
+  - Cmd/Win
+  - Shift
+  - ''
+  - —
+  - §
+  - å
+  - æ
+  - €
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - ±
+  - ²
+  - ³
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  number:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - +
+  - '-'
+  - '*'
+  - /
+  - '='
+  - '7'
+  - '8'
+  - '9'
+  - ':'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctrl
+  - Alt
+  - Cmd/Win
+  - Shift
+  - _
+  - '-'
+  - '4'
+  - '5'
+  - '6'
+  - '0'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - <
+  - '='
+  - '>'
+  - '%'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '0'
+  - +
+  - '1'
+  - '2'
+  - '3'
+  - .
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ','
+  - .
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  nav_mac:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - Tab ←
+  - Tab →
+  - Close Tab
+  - New Tab
+  - ''
+  - Word ←
+  - ↑
+  - Word →
+  - PgUp
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctrl
+  - Alt
+  - Cmd/Win
+  - Shift
+  - ''
+  - ''
+  - ←
+  - ↓
+  - →
+  - PgDn
+  - Del
+  - {t: ▽, type: trans}
+  - Undo
+  - Cut
+  - Copy
+  - Paste
+  - Redo
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - Line ←
+  - ''
+  - Line →
+  - Bksp
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  nav_win:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - Tab ←
+  - Tab →
+  - Close Tab
+  - New Tab
+  - ''
+  - Word ←
+  - ↑
+  - Word →
+  - PgUp
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Cmd/Win
+  - Alt
+  - Ctrl
+  - Shift
+  - ''
+  - ''
+  - ←
+  - ↓
+  - →
+  - PgDn
+  - Del
+  - {t: ▽, type: trans}
+  - Undo
+  - Cut
+  - Copy
+  - Paste
+  - Redo
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - HOME
+  - ''
+  - END
+  - Bksp
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  function:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - BRI DN
+  - BRI UP
+  - PREV
+  - NEXT
+  - PP
+  - F12
+  - F7
+  - F8
+  - F9
+  - PSCRN
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctrl
+  - Alt
+  - Cmd/Win
+  - Shift
+  - MUTE
+  - F11
+  - F4
+  - F5
+  - F6
+  - SLCK
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - ''
+  - VOL DN
+  - VOL UP
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - F10
+  - F1
+  - F2
+  - F3
+  - PAUSE BREAK
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  magic:
+  - BT CLR
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - BT CLR ALL
+  - ''
+  - Mac BT0
+  - Win BT1
+  - Mac BT2
+  - Win BT3
+  - BT CLR
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - USB Mac
+  - USB Win
+  - RGB SPI
+  - RGB SAI
+  - RGB HUI
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - '&bootloader'
+  - RGB TOG
+  - RGB EFF
+  - RGB BRI
+  - RGB BRD
+  - RGB HUD
+  - {t: graphite_mac, h: toggle}
+  - {t: graphite_win, h: toggle}
+  - {t: graphite_nohrm, h: toggle}
+  - ''
+  - ''
+  - '&bootloader'
+  - '&sys_reset'
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Mac BT0
+  - Win BT1
+  - OUT USB
+  - ''
+  - ''
+  - ''
+  - {t: qwerty_mac, h: toggle}
+  - {t: qwerty_win, h: toggle}
+  - {t: qwerty_nohrm, h: toggle}
+  - ''
+  - ''
+  - '&sys_reset'
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Mac BT2
+  - Win BT3
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
